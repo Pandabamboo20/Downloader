@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Descargador de Videos</title>
+</head>
+<body>
+
+<h2>Descargador Multiplataforma</h2>
+<p>YouTube · TikTok · X · Instagram · Facebook · Threads</p>
+
+<form method="POST">
+    <input type="text" name="url" placeholder="Pega la URL aquí" size="60" required>
+    <button type="submit">Analizar</button>
+</form>
+
+{% if data %}
+
+<hr>
+
+<h3>Plataforma detectada</h3>
+<p>{{ data.plataforma }}</p>
+
+<h3>Título (copiar)</h3>
+<input type="text" value="{{ data.titulo }}" size="80" readonly>
+
+<h3>Calidades disponibles</h3>
+
+<form method="POST" action="/download">
+    <input type="hidden" name="url" value="{{ data.url }}">
+
+    <select name="format">
+        {% for f in data.formatos %}
+            <option value="{{ f.id }}">
+                {{ f.res }} | {{ f.fps }}fps | {{ f.ext }}
+                {% if f.audio %} | con audio {% else %} | sin audio {% endif %}
+            </option>
+        {% endfor %}
+        <option value="bestvideo+bestaudio/best">Mejor calidad</option>
+    </select>
+
+    <br><br>
+    <button type="submit">Descargar</button>
+</form>
+
+{% endif %}
+
+</body>
+</html>
